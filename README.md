@@ -47,4 +47,4 @@
 ## Developer & Repository Notes
 
 * **Developer / Studio:** Endlume Studio[cite: 8]
-* **Release Assets:** This repository hosts release builds and documentation for **DocuLite**. Private keystores (`.jks`), passwords, and sensitive credentials are never stored in this repository.
+* **Release Assets:** This repository hosts release builds and documentation for **DocuLite**.
