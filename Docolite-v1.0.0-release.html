@@ -182,6 +182,301 @@
     }
 
     /* =========================================================
+       Screen Previews Showcase (Pure CSS Phone Frames + Image Slot)
+       ========================================================= */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .screen-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 290px;
+      aspect-ratio: 9 / 16;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 26px;
+      border: 6px solid var(--border-strong);
+      background-color: #ffffff;
+      color: #0f172a;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-frame.sepia {
+      background-color: #f4ead5;
+      color: #292218;
+    }
+
+    /* Optional real screenshot image placed in the same folder or URL path */
+    .phone-screenshot-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      z-index: 3;
+    }
+
+    .phone-screenshot-img.is-hidden {
+      display: none;
+    }
+
+    .phone-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .phone-frame.sepia .phone-statusbar {
+      background-color: rgba(244, 234, 213, 0.8);
+      border-bottom-color: rgba(41, 34, 24, 0.12);
+    }
+
+    .phone-body {
+      flex: 1;
+      padding: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.72rem;
+      line-height: 1.35;
+      overflow: hidden;
+    }
+
+    .mock-app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .mock-app-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .mock-app-sub {
+      font-size: 0.6rem;
+      color: #64748b;
+      margin: 0;
+    }
+
+    .mock-search {
+      padding: 0.4rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #64748b;
+      font-size: 0.65rem;
+    }
+
+    .mock-tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.42rem;
+    }
+
+    .mock-tool {
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      border-radius: 10px;
+      padding: 0.45rem 0.35rem;
+      text-align: center;
+    }
+
+    .mock-tool-name {
+      display: block;
+      font-weight: 700;
+      font-size: 0.68rem;
+      color: #0f172a;
+    }
+
+    .mock-tag {
+      display: inline-block;
+      margin-top: 0.2rem;
+      padding: 0.08rem 0.35rem;
+      border-radius: 999px;
+      font-size: 0.55rem;
+      font-weight: 600;
+      background-color: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .mock-tag.warm {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .mock-recent {
+      margin-top: auto;
+      padding: 0.45rem 0.55rem;
+      border-radius: 10px;
+      background-color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      color: #334155;
+    }
+
+    .mock-chapter-heading {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .mock-excerpt {
+      margin: 0;
+      font-size: 0.66rem;
+      line-height: 1.45;
+    }
+
+    .mock-sheet {
+      margin-top: auto;
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px 14px 6px 6px;
+      padding: 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .mock-sheet-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .mock-chip-row {
+      display: flex;
+      gap: 0.28rem;
+      flex-wrap: wrap;
+    }
+
+    .mock-chip {
+      padding: 0.16rem 0.42rem;
+      border-radius: 6px;
+      font-size: 0.58rem;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #334155;
+    }
+
+    .mock-chip.active {
+      background-color: #dbeafe;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    .mock-banner {
+      border-radius: 10px;
+      padding: 0.5rem 0.6rem;
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .mock-banner.doctor {
+      background-color: #ffe4e6;
+      border-color: #fecdd3;
+    }
+
+    .mock-banner-title {
+      font-weight: 700;
+      font-size: 0.7rem;
+      margin: 0 0 0.15rem;
+      color: #0f172a;
+    }
+
+    .mock-banner-text {
+      margin: 0;
+      font-size: 0.6rem;
+      color: #475569;
+    }
+
+    .mock-format-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .mock-format-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      padding: 0.35rem 0.45rem;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .phone-navbar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      padding: 0.38rem 0.25rem;
+      font-size: 0.56rem;
+      font-weight: 600;
+      color: #475569;
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .phone-navbar .active-tab {
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+
+    .screen-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .screen-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .screen-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* =========================================================
        Hero Section
        ========================================================= */
     .hero {
@@ -470,6 +765,10 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 1.15rem;
       }
+
+      .screens-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (min-width: 900px) {
@@ -557,6 +856,235 @@
           <p class="hero-caption">
             Direct release file: <code>DocuLite-v1.0.0.apk</code>
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen Previews Showcase Section -->
+    <section id="previews" class="section" aria-labelledby="previews-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="previews-heading" class="section-title">Screen Previews</h2>
+          <p class="section-desc">
+            Key screens in DocuLite v1.0.0 rendered in clean frames with optional local screenshot image support.
+          </p>
+        </div>
+
+        <div class="screens-grid">
+          <!-- 1. Home Dashboard (HOME Screenshot.png) -->
+          <article class="screen-card">
+            <div class="phone-frame" aria-label="Home Dashboard Screen Preview">
+              <!-- Optional Image Slot: If you upload "HOME Screenshot.png" next to index.html, remove "is-hidden" or keep onerror fallback -->
+              <img
+                class="phone-screenshot-img is-hidden"
+                src="HOME%20Screenshot.png"
+                alt="DocuLite Home Dashboard showing Offline Reader tools, Open File, Doc Scanner, Convert, Offline OCR, PDF Tools, and PDF Doctor"
+                onerror="this.classList.add('is-hidden')"
+              />
+              <div class="phone-statusbar" aria-hidden="true">
+                <span>5:13</span>
+                <span>89%</span>
+              </div>
+              <div class="phone-body" aria-hidden="true">
+                <div class="mock-app-header">
+                  <div>
+                    <p class="mock-app-title">DocuLite</p>
+                    <p class="mock-app-sub">by Endlume Studio &bull; Offline Reader</p>
+                  </div>
+                  <span class="mock-tag">v1.0.0</span>
+                </div>
+                <div class="mock-search">Search recent documents...</div>
+                <div class="mock-tool-grid">
+                  <div class="mock-tool"><span class="mock-tool-name">Open File</span></div>
+                  <div class="mock-tool">
+                    <span class="mock-tool-name">Doc Scanner</span>
+                    <span class="mock-tag">Camera</span>
+                  </div>
+                  <div class="mock-tool"><span class="mock-tool-name">Convert</span></div>
+                  <div class="mock-tool">
+                    <span class="mock-tool-name">Offline OCR</span>
+                    <span class="mock-tag">Hindi/En</span>
+                  </div>
+                  <div class="mock-tool"><span class="mock-tool-name">PDF Tools</span></div>
+                  <div class="mock-tool">
+                    <span class="mock-tool-name">PDF Doctor</span>
+                    <span class="mock-tag warm">Repair</span>
+                  </div>
+                </div>
+                <div class="mock-recent">
+                  <span>All Recent &bull; Favorites</span>
+                  <strong>PDF</strong>
+                </div>
+              </div>
+              <div class="phone-navbar" aria-hidden="true">
+                <span class="active-tab">Home</span>
+                <span>Convert</span>
+                <span>PDF Tools</span>
+                <span>Settings</span>
+              </div>
+            </div>
+
+            <div class="screen-caption">
+              <h3 class="screen-title">1. Home Dashboard</h3>
+              <p class="screen-desc">
+                Offline Reader hub with quick access to <strong>Open File</strong>, <strong>Doc Scanner (Camera)</strong>,
+                <strong>Convert</strong>, <strong>Offline OCR (Hindi/En)</strong>, <strong>PDF Tools</strong>, and
+                <strong>PDF Doctor (Repair)</strong>.
+              </p>
+            </div>
+          </article>
+
+          <!-- 2. EPUB Reader & Reading Options (EPUB Reader ChapterView.png & EPUB Reader Option Screenshot.png) -->
+          <article class="screen-card">
+            <div class="phone-frame sepia" aria-label="EPUB Reader and Reading Options Preview">
+              <!-- Optional Image Slot: Upload "EPUB Reader Option Screenshot.png" or "EPUB Reader ChapterView.png" alongside index.html to display -->
+              <img
+                class="phone-screenshot-img is-hidden"
+                src="EPUB%20Reader%20Option%20Screenshot.png"
+                alt="DocuLite EPUB Reader showing chapter text, Table of Contents, and reading options for Light, Sepia, Dark themes, text size, line spacing, and margins"
+                onerror="this.classList.add('is-hidden')"
+              />
+              <div class="phone-statusbar" aria-hidden="true">
+                <span>5:15</span>
+                <span>88%</span>
+              </div>
+              <div class="phone-body" aria-hidden="true">
+                <div>
+                  <p class="mock-chapter-heading">Chapter 2</p>
+                  <p class="mock-excerpt">
+                    Focused chapter view with quick jump to Table of Contents and comfortable long-form reading.
+                  </p>
+                </div>
+                <div class="mock-sheet">
+                  <p class="mock-sheet-title">Table of Contents &bull; Reading Options</p>
+                  <div class="mock-chip-row">
+                    <span class="mock-chip">Light</span>
+                    <span class="mock-chip active">Sepia</span>
+                    <span class="mock-chip">Dark</span>
+                  </div>
+                  <div class="mock-chip-row">
+                    <span class="mock-chip">Text Size (14 sp)</span>
+                    <span class="mock-chip">Line Spacing</span>
+                  </div>
+                  <div class="mock-chip-row">
+                    <span class="mock-chip">Page Margins: Standard</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="screen-caption">
+              <h3 class="screen-title">2. EPUB Reader &amp; Reading Options</h3>
+              <p class="screen-desc">
+                Clean chapter reading view with <strong>Table of Contents</strong> navigation, <strong>Light / Sepia / Dark</strong>
+                themes, <strong>Text Size</strong>, <strong>Line Spacing</strong>, and <strong>Page Margins</strong> controls.
+              </p>
+            </div>
+          </article>
+
+          <!-- 3. PDF Toolkit & PDF Doctor (PDF Tool Screenshot.png) -->
+          <article class="screen-card">
+            <div class="phone-frame" aria-label="PDF Toolkit and PDF Doctor Screen Preview">
+              <!-- Optional Image Slot: Upload "PDF Tool Screenshot.png" alongside index.html to display -->
+              <img
+                class="phone-screenshot-img is-hidden"
+                src="PDF%20Tool%20Screenshot.png"
+                alt="DocuLite Offline PDF Toolkit showing PDF Doctor repair, Merge PDF, Split or Extract, Rotate Pages, and Reorder Pages"
+                onerror="this.classList.add('is-hidden')"
+              />
+              <div class="phone-statusbar" aria-hidden="true">
+                <span>5:17</span>
+                <span>88%</span>
+              </div>
+              <div class="phone-body" aria-hidden="true">
+                <p class="mock-app-title">PDF Toolkit</p>
+                <div class="mock-banner">
+                  <p class="mock-banner-title">Offline PDF Toolkit</p>
+                  <p class="mock-banner-text">Manage, split, merge, rotate, reorder, and extract on-device.</p>
+                </div>
+                <div class="mock-banner doctor">
+                  <p class="mock-banner-title">PDF Doctor <span class="mock-tag warm">Repair</span></p>
+                  <p class="mock-banner-text">Diagnose corruption, repair structure, and recover pages.</p>
+                </div>
+                <div class="mock-tool-grid">
+                  <div class="mock-tool"><span class="mock-tool-name">Merge PDF</span></div>
+                  <div class="mock-tool"><span class="mock-tool-name">Split / Extract</span></div>
+                  <div class="mock-tool"><span class="mock-tool-name">Rotate Pages</span></div>
+                  <div class="mock-tool"><span class="mock-tool-name">Reorder Pages</span></div>
+                </div>
+              </div>
+              <div class="phone-navbar" aria-hidden="true">
+                <span>Home</span>
+                <span>Convert</span>
+                <span class="active-tab">PDF Tools</span>
+                <span>Settings</span>
+              </div>
+            </div>
+
+            <div class="screen-caption">
+              <h3 class="screen-title">3. PDF Toolkit &amp; PDF Doctor</h3>
+              <p class="screen-desc">
+                On-device PDF utilities featuring <strong>PDF Doctor</strong> alongside <strong>Merge PDF</strong>,
+                <strong>Split / Extract</strong>, <strong>Rotate Pages</strong>, and <strong>Reorder Pages</strong>.
+              </p>
+            </div>
+          </article>
+
+          <!-- 4. Conversion Hub (Conversion Hub Screen.png) -->
+          <article class="screen-card">
+            <div class="phone-frame" aria-label="Conversion Hub Screen Preview">
+              <!-- Optional Image Slot: Upload "Conversion Hub Screen.png" alongside index.html to display -->
+              <img
+                class="phone-screenshot-img is-hidden"
+                src="Conversion%20Hub%20Screen.png"
+                alt="DocuLite Conversion Hub showing offline conversion for Plain Text, Markdown, Images to PDF, and PDF to TXT or EPUB"
+                onerror="this.classList.add('is-hidden')"
+              />
+              <div class="phone-statusbar" aria-hidden="true">
+                <span>5:16</span>
+                <span>88%</span>
+              </div>
+              <div class="phone-body" aria-hidden="true">
+                <p class="mock-app-title">Conversion Hub</p>
+                <div class="mock-banner">
+                  <p class="mock-banner-title">Offline Conversion Engine</p>
+                  <p class="mock-banner-text">Convert files locally on your device.</p>
+                </div>
+                <div class="mock-format-list">
+                  <div class="mock-format-row">
+                    <span>Plain Text (.txt) &rarr; PDF &amp; EPUB</span>
+                    <span class="mock-tag">Hindi/UTF-8</span>
+                  </div>
+                  <div class="mock-format-row">
+                    <span>Markdown (.md) &rarr; PDF &amp; EPUB</span>
+                    <span class="mock-tag">Offline</span>
+                  </div>
+                  <div class="mock-format-row">
+                    <span>Images (.jpg, .png) &rarr; PDF</span>
+                    <span class="mock-tag">Multi-page</span>
+                  </div>
+                  <div class="mock-format-row">
+                    <span>PDF &rarr; TXT &amp; EPUB</span>
+                    <span class="mock-tag">Extract</span>
+                  </div>
+                </div>
+              </div>
+              <div class="phone-navbar" aria-hidden="true">
+                <span>Home</span>
+                <span class="active-tab">Convert</span>
+                <span>PDF Tools</span>
+                <span>Settings</span>
+              </div>
+            </div>
+
+            <div class="screen-caption">
+              <h3 class="screen-title">4. Conversion Hub</h3>
+              <p class="screen-desc">
+                Offline format conversion for <strong>Plain Text (.txt)</strong>, <strong>Markdown (.md)</strong>,
+                <strong>Multi-page Images (.jpg / .png) to PDF</strong>, and <strong>PDF to TXT / EPUB</strong>.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
