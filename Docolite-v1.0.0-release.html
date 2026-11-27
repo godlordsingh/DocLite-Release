@@ -3,53 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DocuLite v1.0.0 — EPUB &amp; PDF Reader, OCR &amp; PDF Tools</title>
+  <title>DocuLite v1.0.0 — EPUB &amp; PDF Reader, Offline OCR &amp; PDF Tools</title>
   <meta
     name="description"
-    content="DocuLite v1.0.0 for Android: EPUB and PDF reader, OCR text extraction, broken PDF repair, and image-to-PDF converter."
+    content="DocuLite v1.0.0 by Endlume Studio for Android: EPUB and PDF reader, offline OCR (Hindi/English), PDF Doctor repair, and local format conversion."
   />
   <style>
-    /* =========================================================
-       Design Tokens & Reset
-       ========================================================= */
+    /* =====================================================================
+       Design System & Theme Tokens
+       ===================================================================== */
     :root {
-      --bg-page: #f8fafc;
+      --bg-page: #f6f8fb;
       --bg-surface: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --bg-accent-soft: #eff6ff;
+      --bg-subtle: #eef2f6;
+      --bg-accent-soft: #e8f0fe;
+      --bg-warm-soft: #fff1f2;
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
       --accent: #1d4ed8;
       --accent-hover: #1e40af;
       --accent-text: #ffffff;
+      --warm: #be123c;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.10);
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
       --radius-pill: 999px;
-      --container-max: 1080px;
+      --max-width: 1120px;
+      --header-height: 70px;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg-page: #0b1120;
+        --bg-page: #090e1a;
         --bg-surface: #111827;
-        --bg-subtle: #1e293b;
-        --bg-accent-soft: rgba(59, 130, 246, 0.14);
+        --bg-subtle: #1b2537;
+        --bg-accent-soft: rgba(59, 130, 246, 0.16);
+        --bg-warm-soft: rgba(244, 63, 94, 0.14);
         --text-primary: #f8fafc;
         --text-secondary: #cbd5e1;
         --text-muted: #94a3b8;
         --accent: #3b82f6;
         --accent-hover: #2563eb;
         --accent-text: #ffffff;
+        --warm: #fb7185;
         --border: #1e293b;
         --border-strong: #334155;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.32);
+        --shadow-lg: 0 24px 50px rgba(0, 0, 0, 0.5);
       }
     }
 
@@ -61,6 +70,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 18px);
       -webkit-text-size-adjust: 100%;
     }
 
@@ -72,11 +82,17 @@
       color: var(--text-primary);
       background-color: var(--bg-page);
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
     }
 
     a:focus-visible,
@@ -87,22 +103,22 @@
 
     .container {
       width: 100%;
-      max-width: var(--container-max);
+      max-width: var(--max-width);
       margin-left: auto;
       margin-right: auto;
       padding-left: 1.25rem;
       padding-right: 1.25rem;
     }
 
-    /* =========================================================
-       Header & Navigation
-       ========================================================= */
+    /* =====================================================================
+       Sticky Top Navigation Bar
+       ===================================================================== */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background-color: color-mix(in srgb, var(--bg-surface) 90%, transparent);
-      backdrop-filter: blur(10px);
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -110,67 +126,72 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      min-height: 68px;
-      padding-top: 0.5rem;
-      padding-bottom: 0.5rem;
+      gap: 0.85rem;
+      min-height: var(--header-height);
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
-      min-width: 0;
+      gap: 0.7rem;
+      flex-shrink: 0;
     }
 
     .brand-mark {
       width: 40px;
       height: 40px;
-      border-radius: var(--radius-md);
-      background-color: var(--accent);
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
       color: var(--accent-text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
     }
 
-    .brand-copy {
+    .brand-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.2;
+      line-height: 1.18;
     }
 
     .brand-name {
       font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
-    .brand-credit {
-      font-size: 0.6875rem;
+    .brand-studio {
+      font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
 
-    .nav-links {
+    .nav-group {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.35rem;
       flex-wrap: wrap;
       justify-content: flex-end;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 0.15rem;
     }
 
     .nav-link {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      padding: 0 0.75rem;
+      padding: 0 0.7rem;
       border-radius: var(--radius-sm);
-      font-size: 0.9375rem;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--text-secondary);
       transition: background-color 0.15s ease, color 0.15s ease;
@@ -181,385 +202,39 @@
       color: var(--text-primary);
     }
 
-    /* =========================================================
-       Screen Previews Showcase (Pure CSS Phone Frames + Image Slot)
-       ========================================================= */
-    .screens-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-    }
-
-    .screen-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.25rem;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .phone-frame {
-      position: relative;
-      width: 100%;
-      max-width: 290px;
-      aspect-ratio: 9 / 16;
-      margin-left: auto;
-      margin-right: auto;
-      border-radius: 26px;
-      border: 6px solid var(--border-strong);
-      background-color: #ffffff;
-      color: #0f172a;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .phone-frame.sepia {
-      background-color: #f4ead5;
-      color: #292218;
-    }
-
-    /* Optional real screenshot image placed in the same folder or URL path */
-    .phone-screenshot-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      z-index: 3;
-    }
-
-    .phone-screenshot-img.is-hidden {
-      display: none;
-    }
-
-    .phone-statusbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.45rem 0.75rem;
-      font-size: 0.65rem;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-      background-color: rgba(255, 255, 255, 0.65);
-    }
-
-    .phone-frame.sepia .phone-statusbar {
-      background-color: rgba(244, 234, 213, 0.8);
-      border-bottom-color: rgba(41, 34, 24, 0.12);
-    }
-
-    .phone-body {
-      flex: 1;
-      padding: 0.7rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      font-size: 0.72rem;
-      line-height: 1.35;
-      overflow: hidden;
-    }
-
-    .mock-app-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-    }
-
-    .mock-app-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      margin: 0;
-      color: #0f172a;
-    }
-
-    .mock-app-sub {
-      font-size: 0.6rem;
-      color: #64748b;
-      margin: 0;
-    }
-
-    .mock-search {
-      padding: 0.4rem 0.55rem;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background-color: #f8fafc;
-      color: #64748b;
-      font-size: 0.65rem;
-    }
-
-    .mock-tool-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.42rem;
-    }
-
-    .mock-tool {
-      border: 1px solid #e2e8f0;
-      background-color: #f8fafc;
-      border-radius: 10px;
-      padding: 0.45rem 0.35rem;
-      text-align: center;
-    }
-
-    .mock-tool-name {
-      display: block;
-      font-weight: 700;
-      font-size: 0.68rem;
-      color: #0f172a;
-    }
-
-    .mock-tag {
-      display: inline-block;
-      margin-top: 0.2rem;
-      padding: 0.08rem 0.35rem;
-      border-radius: 999px;
-      font-size: 0.55rem;
-      font-weight: 600;
-      background-color: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .mock-tag.warm {
-      background-color: #fee2e2;
-      color: #b91c1c;
-    }
-
-    .mock-recent {
-      margin-top: auto;
-      padding: 0.45rem 0.55rem;
-      border-radius: 10px;
-      background-color: #f1f5f9;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.62rem;
-      color: #334155;
-    }
-
-    .mock-chapter-heading {
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .mock-excerpt {
-      margin: 0;
-      font-size: 0.66rem;
-      line-height: 1.45;
-    }
-
-    .mock-sheet {
-      margin-top: auto;
-      background-color: #ffffff;
-      color: #0f172a;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px 14px 6px 6px;
-      padding: 0.55rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .mock-sheet-title {
-      font-size: 0.68rem;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .mock-chip-row {
-      display: flex;
-      gap: 0.28rem;
-      flex-wrap: wrap;
-    }
-
-    .mock-chip {
-      padding: 0.16rem 0.42rem;
-      border-radius: 6px;
-      font-size: 0.58rem;
-      font-weight: 600;
-      border: 1px solid #cbd5e1;
-      background-color: #f8fafc;
-      color: #334155;
-    }
-
-    .mock-chip.active {
-      background-color: #dbeafe;
-      border-color: #2563eb;
-      color: #1d4ed8;
-    }
-
-    .mock-banner {
-      border-radius: 10px;
-      padding: 0.5rem 0.6rem;
-      background-color: #f1f5f9;
-      border: 1px solid #e2e8f0;
-    }
-
-    .mock-banner.doctor {
-      background-color: #ffe4e6;
-      border-color: #fecdd3;
-    }
-
-    .mock-banner-title {
-      font-weight: 700;
-      font-size: 0.7rem;
-      margin: 0 0 0.15rem;
-      color: #0f172a;
-    }
-
-    .mock-banner-text {
-      margin: 0;
-      font-size: 0.6rem;
-      color: #475569;
-    }
-
-    .mock-format-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .mock-format-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.35rem;
-      padding: 0.35rem 0.45rem;
-      border-radius: 8px;
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      font-size: 0.6rem;
-      font-weight: 600;
-      color: #1e293b;
-    }
-
-    .phone-navbar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      text-align: center;
-      padding: 0.38rem 0.25rem;
-      font-size: 0.56rem;
-      font-weight: 600;
-      color: #475569;
-      background-color: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .phone-navbar .active-tab {
-      color: #1d4ed8;
-      font-weight: 700;
-    }
-
-    .screen-caption {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .screen-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .screen-desc {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* =========================================================
-       Hero Section
-       ========================================================= */
-    .hero {
-      padding-top: 3rem;
-      padding-bottom: 3.25rem;
-    }
-
-    .hero-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2rem 1.5rem;
-      box-shadow: var(--shadow-md);
-    }
-
-    .hero-meta {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.625rem;
-      margin-bottom: 1rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.25rem 0.7rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      background-color: var(--bg-accent-soft);
-      color: var(--accent);
-    }
-
-    .platform-note {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
-
-    .hero-title {
-      margin: 0 0 0.875rem;
-      font-size: clamp(2.125rem, 6vw, 3.25rem);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      font-weight: 800;
-    }
-
-    .hero-subtitle {
-      margin: 0 0 1.75rem;
-      max-width: 66ch;
-      font-size: 1.0625rem;
-      line-height: 1.65;
-      color: var(--text-secondary);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.875rem;
-    }
-
+    /* =====================================================================
+       Buttons & Badges
+       ===================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      min-height: 48px;
-      padding: 0.75rem 1.35rem;
-      border-radius: var(--radius-md);
-      font-size: 1rem;
+      min-height: 46px;
+      padding: 0.7rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.96rem;
       font-weight: 600;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
       cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
     }
 
     .btn:active {
       transform: translateY(1px);
     }
 
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.875rem;
+    }
+
     .btn-primary {
       background-color: var(--accent);
       color: var(--accent-text);
       border: 1px solid var(--accent);
+      box-shadow: var(--shadow-xs);
     }
 
     .btn-primary:hover {
@@ -578,53 +253,464 @@
       color: var(--accent);
     }
 
-    .hero-caption {
-      margin: 0.875rem 0 0;
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.72rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background-color: var(--bg-accent-soft);
+      color: var(--accent);
+    }
+
+    /* =====================================================================
+       Split Hero Section
+       ===================================================================== */
+    .hero {
+      padding-top: 2.5rem;
+      padding-bottom: 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-meta-text {
       font-size: 0.875rem;
       color: var(--text-muted);
     }
 
-    /* =========================================================
-       Sections & Cards
-       ========================================================= */
-    .section {
-      padding-top: 1.5rem;
-      padding-bottom: 2.5rem;
+    .hero-title {
+      margin: 0 0 0.85rem;
+      font-size: clamp(2.25rem, 6.2vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
     }
 
-    .section-header {
-      margin-bottom: 1.35rem;
+    .hero-subtitle {
+      margin: 0 0 1.45rem;
+      max-width: 58ch;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
     }
 
-    .section-title {
-      margin: 0 0 0.35rem;
-      font-size: 1.5rem;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
+    .hero-highlights {
+      list-style: none;
+      margin: 0 0 1.75rem;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .hero-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .check-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--bg-accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.22rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero-file-note {
+      margin: 0.85rem 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-file-note code {
+      padding: 0.12rem 0.4rem;
+      border-radius: var(--radius-xs);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    /* =====================================================================
+       Android Device Frame & App Screen Mockups
+       ===================================================================== */
+    .device-shell {
+      width: 100%;
+      max-width: 318px;
+      border-radius: 34px;
+      padding: 11px;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .device-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 17.5;
+      border-radius: 25px;
+      overflow: hidden;
+      background-color: #ffffff;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .device-screen.theme-sepia {
+      background-color: #f4ead5;
+      color: #292218;
+    }
+
+    .device-screen.theme-dark {
+      background-color: #0f172a;
+      color: #f1f5f9;
+    }
+
+    .screen-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      z-index: 4;
+    }
+
+    .screen-photo.is-hidden {
+      display: none;
+    }
+
+    .app-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.64rem;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      background-color: rgba(255, 255, 255, 0.72);
+    }
+
+    .device-screen.theme-sepia .app-statusbar {
+      background-color: rgba(244, 234, 213, 0.85);
+      border-bottom-color: rgba(41, 34, 24, 0.12);
+    }
+
+    .device-screen.theme-dark .app-statusbar {
+      background-color: rgba(15, 23, 42, 0.85);
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .app-content {
+      flex: 1;
+      padding: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.72rem;
+      line-height: 1.38;
+      overflow: hidden;
+    }
+
+    .ui-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .ui-app-name {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .ui-app-sub {
+      margin: 0.08rem 0 0;
+      font-size: 0.59rem;
+      color: #64748b;
+    }
+
+    .device-screen.theme-dark .ui-app-sub {
+      color: #94a3b8;
+    }
+
+    .ui-search-box {
+      padding: 0.4rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #64748b;
+      font-size: 0.64rem;
+    }
+
+    .ui-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.42rem;
+    }
+
+    .ui-tile {
+      border-radius: 11px;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      padding: 0.46rem 0.36rem;
+      text-align: center;
+    }
+
+    .ui-tile-title {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .ui-chip {
+      display: inline-block;
+      margin-top: 0.2rem;
+      padding: 0.08rem 0.38rem;
+      border-radius: 999px;
+      font-size: 0.54rem;
+      font-weight: 700;
+      background-color: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .ui-chip.repair {
+      background-color: #ffe4e6;
+      color: #be123c;
+    }
+
+    .ui-recent-bar {
+      margin-top: auto;
+      padding: 0.45rem 0.55rem;
+      border-radius: 10px;
+      background-color: #f1f5f9;
+      color: #334155;
+      font-size: 0.62rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ui-book-meta {
+      font-size: 0.58rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.72;
+      margin: 0;
+    }
+
+    .ui-chapter-title {
+      margin: 0.12rem 0 0.28rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .ui-reading-text {
+      margin: 0;
+      font-size: 0.66rem;
+      line-height: 1.48;
+      opacity: 0.92;
+    }
+
+    .ui-reader-panel {
+      margin-top: auto;
+      border-radius: 14px;
+      padding: 0.55rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .ui-panel-label {
+      margin: 0;
+      font-size: 0.64rem;
       font-weight: 700;
     }
 
-    .section-desc {
-      margin: 0;
-      color: var(--text-secondary);
-      font-size: 0.975rem;
+    .ui-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.26rem;
     }
 
+    .ui-option-pill {
+      padding: 0.16rem 0.42rem;
+      border-radius: 6px;
+      font-size: 0.56rem;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #334155;
+    }
+
+    .ui-option-pill.selected {
+      background-color: #dbeafe;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    .ui-card-box {
+      border-radius: 10px;
+      padding: 0.48rem 0.55rem;
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .ui-card-box.doctor {
+      background-color: #fff1f2;
+      border-color: #fecdd3;
+    }
+
+    .ui-card-heading {
+      margin: 0 0 0.12rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .ui-card-copy {
+      margin: 0;
+      font-size: 0.59rem;
+      color: #475569;
+    }
+
+    .ui-conv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.3rem;
+      padding: 0.34rem 0.45rem;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.58rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .app-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      padding: 0.38rem 0.2rem;
+      font-size: 0.55rem;
+      font-weight: 600;
+      color: #475569;
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .app-bottom-nav .is-current {
+      color: #1d4ed8;
+      font-weight: 800;
+    }
+
+    .device-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 0;
+      max-width: 318px;
+    }
+
+    /* =====================================================================
+       Page Sections
+       ===================================================================== */
+    .section {
+      padding-top: 2.75rem;
+      padding-bottom: 1.25rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+      max-width: 66ch;
+    }
+
+    .section-title {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.5rem, 3.6vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       Feature Showcase Grid
+       ===================================================================== */
     .features-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1rem;
+      gap: 1.1rem;
     }
 
-    .card {
+    .feature-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.35rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
     }
 
-    .card-icon {
+    .feature-icon {
       width: 40px;
       height: 40px;
       border-radius: var(--radius-sm);
@@ -633,27 +719,133 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 0.9rem;
     }
 
-    .card-title {
-      margin: 0 0 0.4rem;
-      font-size: 1.1rem;
-      font-weight: 700;
-      line-height: 1.3;
+    .feature-card.is-warm .feature-icon {
+      background-color: var(--bg-warm-soft);
+      color: var(--warm);
     }
 
-    .card-text {
+    .feature-title {
       margin: 0;
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
-    /* =========================================================
-       Install Steps
-       ========================================================= */
-    .steps-list {
+    .feature-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: auto;
+      padding-top: 0.35rem;
+    }
+
+    .meta-tag {
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-xs);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       Interactive Screen Switcher Section
+       ===================================================================== */
+    .showcase-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .screen-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .screen-tab {
+      min-height: 46px;
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .screen-tab:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .screen-tab[aria-selected="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .showcase-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .showcase-stage {
+      display: flex;
+      justify-content: center;
+    }
+
+    .showcase-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .showcase-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .showcase-summary {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+      line-height: 1.62;
+    }
+
+    .showcase-points {
+      margin: 0.25rem 0 0;
+      padding-left: 1.15rem;
+      color: var(--text-primary);
+      font-size: 0.93rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* =====================================================================
+       Installation Steps
+       ===================================================================== */
+    .install-list {
       list-style: none;
       margin: 0;
       padding: 0;
@@ -662,24 +854,24 @@
       gap: 1rem;
     }
 
-    .step-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
+    .install-step {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.25rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.3rem;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
     }
 
-    .step-number {
+    .step-badge {
       width: 34px;
       height: 34px;
-      border-radius: var(--radius-pill);
+      border-radius: 50%;
       background-color: var(--accent);
       color: var(--accent-text);
-      font-size: 0.9375rem;
+      font-size: 0.92rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -688,30 +880,94 @@
       margin-top: 0.1rem;
     }
 
-    .step-content {
-      min-width: 0;
-    }
-
     .step-title {
-      margin: 0 0 0.25rem;
+      margin: 0 0 0.28rem;
       font-size: 1.05rem;
       font-weight: 700;
     }
 
-    .step-desc {
+    .step-text {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-secondary);
     }
 
-    /* =========================================================
-       Footer
-       ========================================================= */
-    .site-footer {
-      margin-top: 1.5rem;
-      border-top: 1px solid var(--border);
+    /* =====================================================================
+       FAQ Accordion
+       ===================================================================== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .faq-item {
       background-color: var(--bg-surface);
-      padding-top: 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: 0.95rem 1.2rem;
+      background-color: transparent;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .faq-trigger:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .faq-icon {
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .faq-panel {
+      padding: 0 1.2rem 1.05rem;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    .faq-panel a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* =====================================================================
+       Footer
+       ===================================================================== */
+    .site-footer {
+      margin-top: 2.75rem;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding-top: 1.85rem;
       padding-bottom: 2.25rem;
     }
 
@@ -724,8 +980,8 @@
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      font-size: 0.9375rem;
+      gap: 0.5rem 1.35rem;
+      font-size: 0.92rem;
       font-weight: 500;
       color: var(--text-secondary);
     }
@@ -736,23 +992,19 @@
       text-underline-offset: 3px;
     }
 
-    .footer-meta {
+    .footer-copy {
       margin: 0;
-      font-size: 0.875rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
-    /* =========================================================
+    /* =====================================================================
        Responsive Breakpoints
-       ========================================================= */
+       ===================================================================== */
     @media (min-width: 640px) {
       .hero {
-        padding-top: 3.5rem;
-        padding-bottom: 3.75rem;
-      }
-
-      .hero-card {
-        padding: 2.5rem 2.25rem;
+        padding-top: 3.25rem;
+        padding-bottom: 3.5rem;
       }
 
       .hero-actions {
@@ -763,16 +1015,33 @@
 
       .features-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 1.15rem;
       }
 
-      .screens-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .screen-tabs {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
 
-    @media (min-width: 900px) {
-      .steps-list {
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 2.5rem;
+      }
+
+      .showcase-panel {
+        padding: 1.75rem;
+      }
+
+      .showcase-body {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 2.25rem;
+      }
+
+      .install-list {
         grid-template-columns: repeat(3, 1fr);
       }
 
@@ -785,10 +1054,10 @@
   </style>
 </head>
 <body>
-  <!-- Top Navigation Header -->
+  <!-- Sticky Top Navigation Bar -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="DocuLite Home">
+      <a class="brand" href="#top" aria-label="DocuLite by Endlume Studio Home">
         <span class="brand-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -797,37 +1066,79 @@
             <line x1="8" y1="17" x2="13" y2="17"></line>
           </svg>
         </span>
-        <span class="brand-copy">
+        <span class="brand-text">
           <span class="brand-name">DocuLite</span>
-          <span class="brand-credit">ENDLUME STUDIO</span>
+          <span class="brand-studio">Endlume Studio</span>
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a class="nav-link" href="#features">Features</a>
-        <a class="nav-link" href="#install">Install</a>
-        <a class="nav-link" href="https://doculite.endlumestudio.workers.dev/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-      </nav>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Section Navigation">
+          <a class="nav-link" href="#features">Features</a>
+          <a class="nav-link" href="#screens">Screens</a>
+          <a class="nav-link" href="#how-it-works">How It Works</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+        </nav>
+
+        <a
+          class="nav-link"
+          href="https://doculite.endlumestudio.workers.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+
+        <a
+          class="btn btn-primary btn-sm"
+          href="https://github.com/godlordsingh/DocLite-Release/releases/download/v1.0.0/DocuLite-v1.0.0.apk"
+          download="DocuLite-v1.0.0.apk"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Direct Download</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="container">
-        <div class="hero-card">
-          <div class="hero-meta">
-            <span class="badge">v1.0.0</span>
-            <span class="platform-note">Android APK Release</span>
+    <!-- Split Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <span class="pill">Release v1.0.0</span>
+            <span class="hero-meta-text">Android APK &bull; Built by Endlume Studio</span>
           </div>
 
-          <h1 id="hero-heading" class="hero-title">DocuLite</h1>
+          <h1 id="hero-title" class="hero-title">
+            Read, scan, repair &amp; convert documents on Android.
+          </h1>
 
           <p class="hero-subtitle">
-            Practical Android document toolkit for everyday reading and file tasks—combining
-            <strong>EPUB &amp; PDF Reader</strong>, <strong>OCR Text Extraction</strong>,
-            <strong>Broken PDF Repair</strong>, and <strong>Image to PDF Converter</strong> in one clean app.
+            DocuLite is an Android document utility for reading <strong>EPUB &amp; PDF</strong> files,
+            extracting text with <strong>offline OCR (Hindi/English)</strong>, diagnosing and repairing
+            damaged PDFs with <strong>PDF Doctor</strong>, and converting formats locally on your device.
           </p>
+
+          <ul class="hero-highlights">
+            <li>
+              <span class="check-dot" aria-hidden="true">&#10003;</span>
+              <span><strong>EPUB &amp; PDF Reader:</strong> Light, Sepia, and Dark themes, font sizing, line spacing, margins, TOC, and search.</span>
+            </li>
+            <li>
+              <span class="check-dot" aria-hidden="true">&#10003;</span>
+              <span><strong>Offline OCR &amp; Doc Scanner:</strong> Camera document scanning and local text extraction in Hindi and English.</span>
+            </li>
+            <li>
+              <span class="check-dot" aria-hidden="true">&#10003;</span>
+              <span><strong>PDF Toolkit &amp; Local Conversion:</strong> Repair broken PDFs, organize pages, and convert TXT, Markdown, images, EPUB, and PDF.</span>
+            </li>
+          </ul>
 
           <div class="hero-actions">
             <a
@@ -853,266 +1164,99 @@
             </a>
           </div>
 
-          <p class="hero-caption">
-            Direct release file: <code>DocuLite-v1.0.0.apk</code>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Screen Previews Showcase Section -->
-    <section id="previews" class="section" aria-labelledby="previews-heading">
-      <div class="container">
-        <div class="section-header">
-          <h2 id="previews-heading" class="section-title">Screen Previews</h2>
-          <p class="section-desc">
-            Key screens in DocuLite v1.0.0 rendered in clean frames with optional local screenshot image support.
+          <p class="hero-file-note">
+            Package: <code>DocuLite-v1.0.0.apk</code> &middot; Direct GitHub release download
           </p>
         </div>
 
-        <div class="screens-grid">
-          <!-- 1. Home Dashboard (HOME Screenshot.png) -->
-          <article class="screen-card">
-            <div class="phone-frame" aria-label="Home Dashboard Screen Preview">
-              <!-- Optional Image Slot: If you upload "HOME Screenshot.png" next to index.html, remove "is-hidden" or keep onerror fallback -->
-              <img
-                class="phone-screenshot-img is-hidden"
-                src="HOME%20Screenshot.png"
-                alt="DocuLite Home Dashboard showing Offline Reader tools, Open File, Doc Scanner, Convert, Offline OCR, PDF Tools, and PDF Doctor"
-                onerror="this.classList.add('is-hidden')"
-              />
-              <div class="phone-statusbar" aria-hidden="true">
+        <div class="hero-visual">
+          <div class="device-shell">
+            <div class="device-screen" role="img" aria-label="DocuLite Android Home Screen Preview">
+              <div class="app-statusbar" aria-hidden="true">
                 <span>5:13</span>
                 <span>89%</span>
               </div>
-              <div class="phone-body" aria-hidden="true">
-                <div class="mock-app-header">
+              <div class="app-content" aria-hidden="true">
+                <div class="ui-head-row">
                   <div>
-                    <p class="mock-app-title">DocuLite</p>
-                    <p class="mock-app-sub">by Endlume Studio &bull; Offline Reader</p>
+                    <p class="ui-app-name">DocuLite</p>
+                    <p class="ui-app-sub">by Endlume Studio &bull; Offline Reader</p>
                   </div>
-                  <span class="mock-tag">v1.0.0</span>
+                  <span class="ui-chip">v1.0.0</span>
                 </div>
-                <div class="mock-search">Search recent documents...</div>
-                <div class="mock-tool-grid">
-                  <div class="mock-tool"><span class="mock-tool-name">Open File</span></div>
-                  <div class="mock-tool">
-                    <span class="mock-tool-name">Doc Scanner</span>
-                    <span class="mock-tag">Camera</span>
+
+                <div class="ui-search-box">Search recent documents...</div>
+
+                <div class="ui-grid-2">
+                  <div class="ui-tile"><span class="ui-tile-title">Open File</span></div>
+                  <div class="ui-tile">
+                    <span class="ui-tile-title">Doc Scanner</span>
+                    <span class="ui-chip">Camera</span>
                   </div>
-                  <div class="mock-tool"><span class="mock-tool-name">Convert</span></div>
-                  <div class="mock-tool">
-                    <span class="mock-tool-name">Offline OCR</span>
-                    <span class="mock-tag">Hindi/En</span>
+                  <div class="ui-tile"><span class="ui-tile-title">Convert</span></div>
+                  <div class="ui-tile">
+                    <span class="ui-tile-title">Offline OCR</span>
+                    <span class="ui-chip">Hindi/En</span>
                   </div>
-                  <div class="mock-tool"><span class="mock-tool-name">PDF Tools</span></div>
-                  <div class="mock-tool">
-                    <span class="mock-tool-name">PDF Doctor</span>
-                    <span class="mock-tag warm">Repair</span>
+                  <div class="ui-tile"><span class="ui-tile-title">PDF Tools</span></div>
+                  <div class="ui-tile">
+                    <span class="ui-tile-title">PDF Doctor</span>
+                    <span class="ui-chip repair">Repair</span>
                   </div>
                 </div>
-                <div class="mock-recent">
+
+                <div class="ui-recent-bar">
                   <span>All Recent &bull; Favorites</span>
                   <strong>PDF</strong>
                 </div>
               </div>
-              <div class="phone-navbar" aria-hidden="true">
-                <span class="active-tab">Home</span>
+              <div class="app-bottom-nav" aria-hidden="true">
+                <span class="is-current">Home</span>
                 <span>Convert</span>
                 <span>PDF Tools</span>
                 <span>Settings</span>
               </div>
             </div>
-
-            <div class="screen-caption">
-              <h3 class="screen-title">1. Home Dashboard</h3>
-              <p class="screen-desc">
-                Offline Reader hub with quick access to <strong>Open File</strong>, <strong>Doc Scanner (Camera)</strong>,
-                <strong>Convert</strong>, <strong>Offline OCR (Hindi/En)</strong>, <strong>PDF Tools</strong>, and
-                <strong>PDF Doctor (Repair)</strong>.
-              </p>
-            </div>
-          </article>
-
-          <!-- 2. EPUB Reader & Reading Options (EPUB Reader ChapterView.png & EPUB Reader Option Screenshot.png) -->
-          <article class="screen-card">
-            <div class="phone-frame sepia" aria-label="EPUB Reader and Reading Options Preview">
-              <!-- Optional Image Slot: Upload "EPUB Reader Option Screenshot.png" or "EPUB Reader ChapterView.png" alongside index.html to display -->
-              <img
-                class="phone-screenshot-img is-hidden"
-                src="EPUB%20Reader%20Option%20Screenshot.png"
-                alt="DocuLite EPUB Reader showing chapter text, Table of Contents, and reading options for Light, Sepia, Dark themes, text size, line spacing, and margins"
-                onerror="this.classList.add('is-hidden')"
-              />
-              <div class="phone-statusbar" aria-hidden="true">
-                <span>5:15</span>
-                <span>88%</span>
-              </div>
-              <div class="phone-body" aria-hidden="true">
-                <div>
-                  <p class="mock-chapter-heading">Chapter 2</p>
-                  <p class="mock-excerpt">
-                    Focused chapter view with quick jump to Table of Contents and comfortable long-form reading.
-                  </p>
-                </div>
-                <div class="mock-sheet">
-                  <p class="mock-sheet-title">Table of Contents &bull; Reading Options</p>
-                  <div class="mock-chip-row">
-                    <span class="mock-chip">Light</span>
-                    <span class="mock-chip active">Sepia</span>
-                    <span class="mock-chip">Dark</span>
-                  </div>
-                  <div class="mock-chip-row">
-                    <span class="mock-chip">Text Size (14 sp)</span>
-                    <span class="mock-chip">Line Spacing</span>
-                  </div>
-                  <div class="mock-chip-row">
-                    <span class="mock-chip">Page Margins: Standard</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="screen-caption">
-              <h3 class="screen-title">2. EPUB Reader &amp; Reading Options</h3>
-              <p class="screen-desc">
-                Clean chapter reading view with <strong>Table of Contents</strong> navigation, <strong>Light / Sepia / Dark</strong>
-                themes, <strong>Text Size</strong>, <strong>Line Spacing</strong>, and <strong>Page Margins</strong> controls.
-              </p>
-            </div>
-          </article>
-
-          <!-- 3. PDF Toolkit & PDF Doctor (PDF Tool Screenshot.png) -->
-          <article class="screen-card">
-            <div class="phone-frame" aria-label="PDF Toolkit and PDF Doctor Screen Preview">
-              <!-- Optional Image Slot: Upload "PDF Tool Screenshot.png" alongside index.html to display -->
-              <img
-                class="phone-screenshot-img is-hidden"
-                src="PDF%20Tool%20Screenshot.png"
-                alt="DocuLite Offline PDF Toolkit showing PDF Doctor repair, Merge PDF, Split or Extract, Rotate Pages, and Reorder Pages"
-                onerror="this.classList.add('is-hidden')"
-              />
-              <div class="phone-statusbar" aria-hidden="true">
-                <span>5:17</span>
-                <span>88%</span>
-              </div>
-              <div class="phone-body" aria-hidden="true">
-                <p class="mock-app-title">PDF Toolkit</p>
-                <div class="mock-banner">
-                  <p class="mock-banner-title">Offline PDF Toolkit</p>
-                  <p class="mock-banner-text">Manage, split, merge, rotate, reorder, and extract on-device.</p>
-                </div>
-                <div class="mock-banner doctor">
-                  <p class="mock-banner-title">PDF Doctor <span class="mock-tag warm">Repair</span></p>
-                  <p class="mock-banner-text">Diagnose corruption, repair structure, and recover pages.</p>
-                </div>
-                <div class="mock-tool-grid">
-                  <div class="mock-tool"><span class="mock-tool-name">Merge PDF</span></div>
-                  <div class="mock-tool"><span class="mock-tool-name">Split / Extract</span></div>
-                  <div class="mock-tool"><span class="mock-tool-name">Rotate Pages</span></div>
-                  <div class="mock-tool"><span class="mock-tool-name">Reorder Pages</span></div>
-                </div>
-              </div>
-              <div class="phone-navbar" aria-hidden="true">
-                <span>Home</span>
-                <span>Convert</span>
-                <span class="active-tab">PDF Tools</span>
-                <span>Settings</span>
-              </div>
-            </div>
-
-            <div class="screen-caption">
-              <h3 class="screen-title">3. PDF Toolkit &amp; PDF Doctor</h3>
-              <p class="screen-desc">
-                On-device PDF utilities featuring <strong>PDF Doctor</strong> alongside <strong>Merge PDF</strong>,
-                <strong>Split / Extract</strong>, <strong>Rotate Pages</strong>, and <strong>Reorder Pages</strong>.
-              </p>
-            </div>
-          </article>
-
-          <!-- 4. Conversion Hub (Conversion Hub Screen.png) -->
-          <article class="screen-card">
-            <div class="phone-frame" aria-label="Conversion Hub Screen Preview">
-              <!-- Optional Image Slot: Upload "Conversion Hub Screen.png" alongside index.html to display -->
-              <img
-                class="phone-screenshot-img is-hidden"
-                src="Conversion%20Hub%20Screen.png"
-                alt="DocuLite Conversion Hub showing offline conversion for Plain Text, Markdown, Images to PDF, and PDF to TXT or EPUB"
-                onerror="this.classList.add('is-hidden')"
-              />
-              <div class="phone-statusbar" aria-hidden="true">
-                <span>5:16</span>
-                <span>88%</span>
-              </div>
-              <div class="phone-body" aria-hidden="true">
-                <p class="mock-app-title">Conversion Hub</p>
-                <div class="mock-banner">
-                  <p class="mock-banner-title">Offline Conversion Engine</p>
-                  <p class="mock-banner-text">Convert files locally on your device.</p>
-                </div>
-                <div class="mock-format-list">
-                  <div class="mock-format-row">
-                    <span>Plain Text (.txt) &rarr; PDF &amp; EPUB</span>
-                    <span class="mock-tag">Hindi/UTF-8</span>
-                  </div>
-                  <div class="mock-format-row">
-                    <span>Markdown (.md) &rarr; PDF &amp; EPUB</span>
-                    <span class="mock-tag">Offline</span>
-                  </div>
-                  <div class="mock-format-row">
-                    <span>Images (.jpg, .png) &rarr; PDF</span>
-                    <span class="mock-tag">Multi-page</span>
-                  </div>
-                  <div class="mock-format-row">
-                    <span>PDF &rarr; TXT &amp; EPUB</span>
-                    <span class="mock-tag">Extract</span>
-                  </div>
-                </div>
-              </div>
-              <div class="phone-navbar" aria-hidden="true">
-                <span>Home</span>
-                <span class="active-tab">Convert</span>
-                <span>PDF Tools</span>
-                <span>Settings</span>
-              </div>
-            </div>
-
-            <div class="screen-caption">
-              <h3 class="screen-title">4. Conversion Hub</h3>
-              <p class="screen-desc">
-                Offline format conversion for <strong>Plain Text (.txt)</strong>, <strong>Markdown (.md)</strong>,
-                <strong>Multi-page Images (.jpg / .png) to PDF</strong>, and <strong>PDF to TXT / EPUB</strong>.
-              </p>
-            </div>
-          </article>
+          </div>
+          <p class="device-caption">
+            Home Hub layout in DocuLite v1.0.0 — jump to <a href="#screens" style="text-decoration: underline;">all 4 screen views</a> below.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Key Features Section -->
+    <!-- Feature Showcase Section -->
     <section id="features" class="section" aria-labelledby="features-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="features-heading" class="section-title">Key Features</h2>
-          <p class="section-desc">Core document tools included in DocuLite v1.0.0.</p>
+          <h2 id="features-heading" class="section-title">Core Capabilities</h2>
+          <p class="section-subtitle">
+            Focused reading, scanning, PDF maintenance, and local file conversion tools without clutter.
+          </p>
         </div>
 
         <div class="features-grid">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
               </svg>
             </div>
-            <h3 class="card-title">EPUB &amp; PDF Reader</h3>
-            <p class="card-text">
-              Open and read EPUB e-books and PDF documents on Android for study notes, guides, and books.
+            <h3 class="feature-title">EPUB &amp; PDF Reader</h3>
+            <p class="feature-desc">
+              Read e-books and PDF documents comfortably with Light, Sepia, and Dark themes, adjustable font
+              sizing, line spacing, page margins, chapter Table of Contents navigation, and in-text search.
             </p>
+            <div class="feature-tags">
+              <span class="meta-tag">Light / Sepia / Dark</span>
+              <span class="meta-tag">Font &amp; Margins</span>
+              <span class="meta-tag">TOC &amp; Search</span>
+            </div>
           </article>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
                 <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
@@ -1121,97 +1265,541 @@
                 <line x1="8" y1="12" x2="16" y2="12"></line>
               </svg>
             </div>
-            <h3 class="card-title">OCR Text Extraction</h3>
-            <p class="card-text">
-              Extract text from scanned pages, book photos, and image-based documents so you can copy or reuse it.
+            <h3 class="feature-title">Offline OCR &amp; Doc Scanner</h3>
+            <p class="feature-desc">
+              Capture pages with your camera and extract readable text offline in Hindi and English—useful for
+              study notes, printed pages, and reference sheets when you need selectable text.
             </p>
+            <div class="feature-tags">
+              <span class="meta-tag">Offline OCR</span>
+              <span class="meta-tag">Hindi &amp; English</span>
+              <span class="meta-tag">Camera Scanner</span>
+            </div>
           </article>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
+          <article class="feature-card is-warm">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
               </svg>
             </div>
-            <h3 class="card-title">Broken PDF Repair</h3>
-            <p class="card-text">
-              Attempt to repair damaged or corrupted PDF files that fail to open or render properly.
+            <h3 class="feature-title">PDF Toolkit &amp; PDF Doctor</h3>
+            <p class="feature-desc">
+              Diagnose and repair damaged or corrupted PDFs with PDF Doctor, or manage pages locally by merging
+              multiple PDFs, splitting or extracting ranges, rotating pages, and reordering page sequences.
             </p>
+            <div class="feature-tags">
+              <span class="meta-tag">PDF Doctor Repair</span>
+              <span class="meta-tag">Merge &amp; Split</span>
+              <span class="meta-tag">Rotate &amp; Reorder</span>
+            </div>
           </article>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
               </svg>
             </div>
-            <h3 class="card-title">Image to PDF Converter</h3>
-            <p class="card-text">
-              Combine photos, notes, receipts, or scanned sheets into organized PDF files for easy sharing.
+            <h3 class="feature-title">Offline Conversion Hub</h3>
+            <p class="feature-desc">
+              Convert plain text (<code>.txt</code>), Markdown (<code>.md</code>), and multi-page images
+              (<code>.jpg</code> / <code>.png</code>) to PDF, or convert PDF documents locally into <code>.txt</code> and
+              <code>.epub</code> formats.
             </p>
+            <div class="feature-tags">
+              <span class="meta-tag">.txt &amp; .md &rarr; PDF/EPUB</span>
+              <span class="meta-tag">Images &rarr; PDF</span>
+              <span class="meta-tag">PDF &rarr; TXT/EPUB</span>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Quick Install Steps Section -->
-    <section id="install" class="section" aria-labelledby="install-heading">
+    <!-- Interactive Screen Previews Section -->
+    <section id="screens" class="section" aria-labelledby="screens-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="install-heading" class="section-title">Quick Install Steps for Android</h2>
-          <p class="section-desc">Install DocuLite v1.0.0 in three quick steps.</p>
+          <h2 id="screens-heading" class="section-title">Interactive Screen Previews</h2>
+          <p class="section-subtitle">
+            Select a view below to inspect each core screen in DocuLite v1.0.0.
+          </p>
         </div>
 
-        <ol class="steps-list">
-          <li class="step-item">
-            <span class="step-number" aria-hidden="true">1</span>
-            <div class="step-content">
-              <h3 class="step-title">Download APK</h3>
-              <p class="step-desc">
-                Tap <strong>Download APK (v1.0.0)</strong> above to save <code>DocuLite-v1.0.0.apk</code> to your device.
+        <div class="showcase-panel">
+          <div class="screen-tabs" role="tablist" aria-label="DocuLite App Screens">
+            <button
+              id="tab-home"
+              class="screen-tab"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="screen-stage-panel"
+              data-screen="home"
+            >
+              Home Hub
+            </button>
+            <button
+              id="tab-reader"
+              class="screen-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="screen-stage-panel"
+              data-screen="reader"
+            >
+              EPUB Reader &amp; Options
+            </button>
+            <button
+              id="tab-toolkit"
+              class="screen-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="screen-stage-panel"
+              data-screen="toolkit"
+            >
+              PDF Toolkit &amp; Doctor
+            </button>
+            <button
+              id="tab-convert"
+              class="screen-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="screen-stage-panel"
+              data-screen="convert"
+            >
+              Conversion Hub
+            </button>
+          </div>
+
+          <div id="screen-stage-panel" class="showcase-body" role="tabpanel" aria-labelledby="tab-home">
+            <div class="showcase-stage">
+              <div class="device-shell">
+                <div id="interactive-device-screen" class="device-screen" aria-label="Selected App Screen Preview">
+                  <!-- Rendered dynamically via vanilla JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-details">
+              <span id="screen-badge" class="pill">Screen 1 of 4</span>
+              <h3 id="screen-heading" class="showcase-title">Home Hub</h3>
+              <p id="screen-summary" class="showcase-summary">
+                Central workspace showing recent documents alongside direct shortcuts to Open File, Doc Scanner,
+                Convert, Offline OCR (Hindi/En), PDF Tools, and PDF Doctor.
+              </p>
+              <ul id="screen-points" class="showcase-points">
+                <li>Search recent documents and jump back into recent or favorited files.</li>
+                <li>Access Camera Doc Scanner and Offline OCR directly from the home grid.</li>
+                <li>Switch between Home, Convert, PDF Tools, and Settings in the bottom bar.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works / Android APK Installation Steps -->
+    <section id="how-it-works" class="section" aria-labelledby="install-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="install-heading" class="section-title">How to Install on Android</h2>
+          <p class="section-subtitle">
+            Install <code>DocuLite-v1.0.0.apk</code> directly on your Android device in three steps.
+          </p>
+        </div>
+
+        <ol class="install-list">
+          <li class="install-step">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <div>
+              <h3 class="step-title">Download the Release APK</h3>
+              <p class="step-text">
+                Use a <strong>Download APK (v1.0.0)</strong> button on this page to download
+                <code>DocuLite-v1.0.0.apk</code> directly from the GitHub release asset.
               </p>
             </div>
           </li>
 
-          <li class="step-item">
-            <span class="step-number" aria-hidden="true">2</span>
-            <div class="step-content">
-              <h3 class="step-title">Allow Unknown Sources if Prompted</h3>
-              <p class="step-desc">
-                If Android asks for permission, allow installation from your browser or file manager when prompted.
+          <li class="install-step">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <div>
+              <h3 class="step-title">Allow Install Permission if Prompted</h3>
+              <p class="step-text">
+                When opening the APK, if Android prompts you to allow app installs from your browser or file
+                manager, grant that permission and return to the installer.
               </p>
             </div>
           </li>
 
-          <li class="step-item">
-            <span class="step-number" aria-hidden="true">3</span>
-            <div class="step-content">
-              <h3 class="step-title">Install &amp; Open</h3>
-              <p class="step-desc">
-                Open the downloaded APK file, complete installation, and launch <strong>DocuLite</strong> from your app list.
+          <li class="install-step">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <div>
+              <h3 class="step-title">Complete Setup &amp; Open DocuLite</h3>
+              <p class="step-text">
+                Tap <strong>Install</strong>, open <strong>DocuLite</strong>, and choose EPUB/PDF reading, OCR,
+                PDF Doctor, or Conversion Hub as needed.
               </p>
             </div>
           </li>
         </ol>
       </div>
     </section>
+
+    <!-- Concise FAQ Accordion -->
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Straightforward answers about DocuLite v1.0.0, offline tools, and privacy.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button
+              class="faq-trigger"
+              type="button"
+              aria-expanded="true"
+              aria-controls="faq-ans-1"
+              id="faq-q-1"
+            >
+              <span>Which file formats can DocuLite read and convert?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-ans-1" class="faq-panel" role="region" aria-labelledby="faq-q-1">
+              DocuLite reads <strong>EPUB</strong> and <strong>PDF</strong> documents. Its Conversion Hub converts
+              plain text (<code>.txt</code>), Markdown (<code>.md</code>), and multi-page images
+              (<code>.jpg</code> / <code>.png</code>) into PDFs, and converts PDFs locally into <code>.txt</code>
+              and <code>.epub</code>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-ans-2"
+              id="faq-q-2"
+            >
+              <span>How do Offline OCR and PDF Doctor work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-ans-2" class="faq-panel" role="region" aria-labelledby="faq-q-2" hidden>
+              <strong>Offline OCR</strong> extracts text locally from scanned pages or images with Hindi and English
+              support. <strong>PDF Doctor</strong> helps diagnose and repair damaged or corrupted PDF files
+              alongside page tools like Merge, Split/Extract, Rotate, and Reorder.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-ans-3"
+              id="faq-q-3"
+            >
+              <span>Where can I read the Privacy Policy for DocuLite?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-ans-3" class="faq-panel" role="region" aria-labelledby="faq-q-3" hidden>
+              You can read the Privacy Policy at
+              <a href="https://doculite.endlumestudio.workers.dev/" target="_blank" rel="noopener noreferrer">
+                https://doculite.endlumestudio.workers.dev/
+              </a>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-ans-4"
+              id="faq-q-4"
+            >
+              <span>Where does the direct APK download come from?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-ans-4" class="faq-panel" role="region" aria-labelledby="faq-q-4" hidden>
+              The <strong>Direct Download</strong> button links straight to <code>DocuLite-v1.0.0.apk</code> on
+              the <code>v1.0.0</code> release in <code>godlordsingh/DocLite-Release</code> on GitHub.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Clean Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-links">
         <a href="https://doculite.endlumestudio.workers.dev/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-        <a href="https://github.com/godlordsingh/DocLite-Release/releases/download/v1.0.0/DocuLite-v1.0.0.apk">Direct APK (v1.0.0)</a>
+        <a href="https://github.com/godlordsingh/DocLite-Release/releases/download/v1.0.0/DocuLite-v1.0.0.apk" download="DocuLite-v1.0.0.apk">Direct APK (v1.0.0)</a>
         <a href="https://github.com/godlordsingh/DocLite-Release/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
       </div>
 
-      <p class="footer-meta">
-        DocuLite v1.0.0 &middot; Built by ENDLUME STUDIO
+      <p class="footer-copy">
+        DocuLite v1.0.0 &middot; Built by Endlume Studio
       </p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         Interactive Screen Switcher Data & Renderer
+         =================================================================== */
+      var SCREENS = {
+        home: {
+          badge: "Screen 1 of 4",
+          title: "Home Hub",
+          ariaLabel: "DocuLite Home Hub Screen",
+          themeClass: "",
+          imgSrc: "HOME%20Screenshot.png",
+          imgAlt: "DocuLite Home Hub screen showing Open File, Doc Scanner, Convert, Offline OCR, PDF Tools, and PDF Doctor",
+          summary:
+            "Central Android workspace with quick document search, recent files, and one-tap access to Open File, Doc Scanner, Convert, Offline OCR (Hindi/En), PDF Tools, and PDF Doctor.",
+          points: [
+            "Search recent documents and filter between All Recent and Favorites.",
+            "Launch Camera Doc Scanner, Offline OCR (Hindi/En), or PDF Doctor directly.",
+            "Navigate smoothly across Home, Convert, PDF Tools, and Settings."
+          ],
+          renderMock: function () {
+            return (
+              '<div class="app-statusbar" aria-hidden="true"><span>5:13</span><span>89%</span></div>' +
+              '<div class="app-content" aria-hidden="true">' +
+                '<div class="ui-head-row">' +
+                  '<div><p class="ui-app-name">DocuLite</p><p class="ui-app-sub">by Endlume Studio &bull; Offline Reader</p></div>' +
+                  '<span class="ui-chip">v1.0.0</span>' +
+                '</div>' +
+                '<div class="ui-search-box">Search recent documents...</div>' +
+                '<div class="ui-grid-2">' +
+                  '<div class="ui-tile"><span class="ui-tile-title">Open File</span></div>' +
+                  '<div class="ui-tile"><span class="ui-tile-title">Doc Scanner</span><span class="ui-chip">Camera</span></div>' +
+                  '<div class="ui-tile"><span class="ui-tile-title">Convert</span></div>' +
+                  '<div class="ui-tile"><span class="ui-tile-title">Offline OCR</span><span class="ui-chip">Hindi/En</span></div>' +
+                  '<div class="ui-tile"><span class="ui-tile-title">PDF Tools</span></div>' +
+                  '<div class="ui-tile"><span class="ui-tile-title">PDF Doctor</span><span class="ui-chip repair">Repair</span></div>' +
+                '</div>' +
+                '<div class="ui-recent-bar"><span>All Recent &bull; Favorites</span><strong>PDF</strong></div>' +
+              '</div>' +
+              '<div class="app-bottom-nav" aria-hidden="true">' +
+                '<span class="is-current">Home</span><span>Convert</span><span>PDF Tools</span><span>Settings</span>' +
+              '</div>'
+            );
+          }
+        },
+        reader: {
+          badge: "Screen 2 of 4",
+          title: "EPUB Reader & Options",
+          ariaLabel: "DocuLite EPUB Reader and Reading Options Screen",
+          themeClass: "theme-sepia",
+          imgSrc: "EPUB%20Reader%20Option%20Screenshot.png",
+          imgAlt: "DocuLite EPUB Reader showing chapter text, Table of Contents, and reading options for themes, font size, line spacing, and margins",
+          summary:
+            "Distraction-free EPUB & PDF reading experience with Table of Contents navigation, search, Light/Sepia/Dark themes, font size controls, line spacing, and page margin options.",
+          points: [
+            "Switch reading themes between Light, Sepia, and Dark for day or night reading.",
+            "Adjust text size (such as 14 sp), line spacing, and compact/standard/wide margins.",
+            "Browse chapters via Table of Contents or search words inside the book."
+          ],
+          renderMock: function () {
+            return (
+              '<div class="app-statusbar" aria-hidden="true"><span>5:15</span><span>88%</span></div>' +
+              '<div class="app-content" aria-hidden="true">' +
+                '<div>' +
+                  '<p class="ui-book-meta">The Art of Quiet Focus &bull; Chapter 2</p>' +
+                  '<h4 class="ui-chapter-title">Chapter 2</h4>' +
+                  '<p class="ui-reading-text">Focused chapter view with quick jump to Table of Contents and comfortable typography controls.</p>' +
+                '</div>' +
+                '<div class="ui-reader-panel">' +
+                  '<p class="ui-panel-label">Reading Theme &amp; Layout</p>' +
+                  '<div class="ui-pill-row">' +
+                    '<span class="ui-option-pill">Light</span>' +
+                    '<span class="ui-option-pill selected">Sepia</span>' +
+                    '<span class="ui-option-pill">Dark</span>' +
+                  '</div>' +
+                  '<div class="ui-pill-row">' +
+                    '<span class="ui-option-pill">Text Size (14 sp)</span>' +
+                    '<span class="ui-option-pill">Line Spacing</span>' +
+                  '</div>' +
+                  '<div class="ui-pill-row">' +
+                    '<span class="ui-option-pill">Margins: Standard</span>' +
+                    '<span class="ui-option-pill">Table of Contents</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+        },
+        toolkit: {
+          badge: "Screen 3 of 4",
+          title: "PDF Toolkit & Doctor",
+          ariaLabel: "DocuLite PDF Toolkit and PDF Doctor Screen",
+          themeClass: "",
+          imgSrc: "PDF%20Tool%20Screenshot.png",
+          imgAlt: "DocuLite Offline PDF Toolkit showing PDF Doctor repair, Merge PDF, Split or Extract, Rotate Pages, and Reorder Pages",
+          summary:
+            "On-device PDF maintenance suite featuring PDF Doctor to diagnose and repair damaged PDFs, plus tools to Merge PDFs, Split/Extract pages, Rotate pages, and Reorder pages.",
+          points: [
+            "Use PDF Doctor to inspect structural issues and recover readable PDF pages.",
+            "Merge multiple PDFs into one file or split and extract specific page ranges.",
+            "Rotate pages (90°, 180°, 270°) and reorder pages locally on Android."
+          ],
+          renderMock: function () {
+            return (
+              '<div class="app-statusbar" aria-hidden="true"><span>5:17</span><span>88%</span></div>' +
+              '<div class="app-content" aria-hidden="true">' +
+                '<p class="ui-app-name">PDF Toolkit</p>' +
+                '<div class="ui-card-box">' +
+                  '<p class="ui-card-heading">Offline PDF Toolkit</p>' +
+                  '<p class="ui-card-copy">Merge, split, rotate, reorder, and extract locally.</p>' +
+                '</div>' +
+                '<div class="ui-card-box doctor">' +
+                  '<p class="ui-card-heading">PDF Doctor <span class="ui-chip repair">Repair</span></p>' +
+                  '<p class="ui-card-copy">Diagnose corruption and repair damaged PDF structure.</p>' +
+                '</div>' +
+                '<div class="ui-grid-2">' +
+                  '<div class="ui-tile"><span class="ui-tile-title">Merge PDF</span></div>' +
+                  '<div class="ui-tile"><span class="ui-tile-title">Split / Extract</span></div>' +
+                  '<div class="ui-tile"><span class="ui-tile-title">Rotate Pages</span></div>' +
+                  '<div class="ui-tile"><span class="ui-tile-title">Reorder Pages</span></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="app-bottom-nav" aria-hidden="true">' +
+                '<span>Home</span><span>Convert</span><span class="is-current">PDF Tools</span><span>Settings</span>' +
+              '</div>'
+            );
+          }
+        },
+        convert: {
+          badge: "Screen 4 of 4",
+          title: "Conversion Hub",
+          ariaLabel: "DocuLite Conversion Hub Screen",
+          themeClass: "",
+          imgSrc: "Conversion%20Hub%20Screen.png",
+          imgAlt: "DocuLite Conversion Hub showing offline conversion for Plain Text, Markdown, Images to PDF, and PDF to TXT or EPUB",
+          summary:
+            "Offline format conversion engine for turning Plain Text (.txt), Markdown (.md), and multi-page images (.jpg, .png) into PDFs, or converting PDFs locally into TXT and EPUB.",
+          points: [
+            "Convert Plain Text (.txt) with UTF-8/Hindi support and Markdown (.md) into PDF or EPUB.",
+            "Combine multi-page photos (.jpg, .png) into a clean PDF document.",
+            "Extract or convert PDF content locally into TXT and EPUB formats."
+          ],
+          renderMock: function () {
+            return (
+              '<div class="app-statusbar" aria-hidden="true"><span>5:16</span><span>88%</span></div>' +
+              '<div class="app-content" aria-hidden="true">' +
+                '<p class="ui-app-name">Conversion Hub</p>' +
+                '<div class="ui-card-box">' +
+                  '<p class="ui-card-heading">Offline Conversion Engine</p>' +
+                  '<p class="ui-card-copy">Convert files locally on your Android device.</p>' +
+                '</div>' +
+                '<div style="display:flex;flex-direction:column;gap:0.34rem;">' +
+                  '<div class="ui-conv-row"><span>Plain Text (.txt) &rarr; PDF &amp; EPUB</span><span class="ui-chip">UTF-8/Hindi</span></div>' +
+                  '<div class="ui-conv-row"><span>Markdown (.md) &rarr; PDF &amp; EPUB</span><span class="ui-chip">Offline</span></div>' +
+                  '<div class="ui-conv-row"><span>Images (.jpg, .png) &rarr; PDF</span><span class="ui-chip">Multi-page</span></div>' +
+                  '<div class="ui-conv-row"><span>PDF &rarr; TXT &amp; EPUB</span><span class="ui-chip">Local</span></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="app-bottom-nav" aria-hidden="true">' +
+                '<span>Home</span><span class="is-current">Convert</span><span>PDF Tools</span><span>Settings</span>' +
+              '</div>'
+            );
+          }
+        }
+      };
+
+      var tabButtons = Array.prototype.slice.call(document.querySelectorAll(".screen-tab"));
+      var stagePanel = document.getElementById("screen-stage-panel");
+      var screenContainer = document.getElementById("interactive-device-screen");
+      var screenBadge = document.getElementById("screen-badge");
+      var screenHeading = document.getElementById("screen-heading");
+      var screenSummary = document.getElementById("screen-summary");
+      var screenPoints = document.getElementById("screen-points");
+
+      function selectScreen(key) {
+        var data = SCREENS[key] || SCREENS.home;
+
+        tabButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute("data-screen") === key;
+          btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+          if (isSelected && stagePanel) {
+            stagePanel.setAttribute("aria-labelledby", btn.id);
+          }
+        });
+
+        if (screenContainer) {
+          screenContainer.className = "device-screen" + (data.themeClass ? " " + data.themeClass : "");
+          screenContainer.setAttribute("aria-label", data.ariaLabel);
+          screenContainer.innerHTML = data.renderMock();
+
+          // Optional screenshot support if placed alongside index.html; cleanly hidden if absent
+          var img = document.createElement("img");
+          img.className = "screen-photo is-hidden";
+          img.src = data.imgSrc;
+          img.alt = data.imgAlt;
+          img.addEventListener("error", function () {
+            img.classList.add("is-hidden");
+          });
+          screenContainer.appendChild(img);
+        }
+
+        if (screenBadge) screenBadge.textContent = data.badge;
+        if (screenHeading) screenHeading.textContent = data.title;
+        if (screenSummary) screenSummary.textContent = data.summary;
+
+        if (screenPoints) {
+          screenPoints.innerHTML = "";
+          data.points.forEach(function (pointText) {
+            var li = document.createElement("li");
+            li.textContent = pointText;
+            screenPoints.appendChild(li);
+          });
+        }
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var screenKey = btn.getAttribute("data-screen");
+          selectScreen(screenKey);
+        });
+      });
+
+      selectScreen("home");
+
+      /* ===================================================================
+         Accessible FAQ Accordion
+         =================================================================== */
+      var faqTriggers = Array.prototype.slice.call(document.querySelectorAll(".faq-trigger"));
+
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          var isExpanded = trigger.getAttribute("aria-expanded") === "true";
+          var panelId = trigger.getAttribute("aria-controls");
+          var panel = panelId ? document.getElementById(panelId) : null;
+
+          trigger.setAttribute("aria-expanded", isExpanded ? "false" : "true");
+          if (panel) {
+            panel.hidden = isExpanded;
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
