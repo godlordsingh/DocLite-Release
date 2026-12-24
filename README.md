@@ -1,14 +1,14 @@
-# DocuLite — PDF & EPUB Reader (`v1.0.0`)
+# DokuNox — PDF & EPUB Reader (`v1.0.0`)
 
-**DocuLite** (by **Endlume Studio**) is an all-in-one Android document reading and utility app designed for smooth **EPUB and PDF reading**, **offline OCR text extraction**, **broken PDF repair**, and **local file conversion** in a clean, practical workflow.
+**DokuNOx** (by **Endlume Studio**) is an all-in-one Android document reading and utility app designed for smooth **EPUB and PDF reading**, **offline OCR text extraction**, **broken PDF repair**, and **local file conversion** in a clean, practical workflow.
 
 ---
 
 ## Direct Download & Links
 
-* **Direct Android APK (`v1.0.0`):** [Download DocuLite-v1.0.0.apk](https://github.com/godlordsingh/DocLite-Release/releases/download/v1.0.0/DocuLite-v1.0.0.apk)
-* **Google Site Page:** [DocuLite Download & Overview](https://sites.google.com/view/doculite-download/full-page-embed)
-* **Privacy Policy:** [https://doculite.endlumestudio.workers.dev/](https://doculite.endlumestudio.workers.dev/)
+* **Direct Android APK (`v1.0.0`):** null
+* **Google Site Page:** taken down
+* **Privacy Policy:** https://doculite.endlumestudio.workers.dev/
 
 ---
 
@@ -31,16 +31,16 @@
 
 ## How to Install on Android
 
-1. Download **`DocuLite-v1.0.0.apk`** using the direct download link above or from the **Releases (`v1.0.0`)** section.
+1. Download **`DokuNox-v1.0.0.apk`** using the direct download link above or from the **Releases (`v1.0.0`)** section and **Releases (`v1.0.0`)** for advance Features like Upgraded OCR (bettertext extraction for Hindi/ English/ Hinglish language you can download more language as you want).
 2. Open the downloaded `.apk` file on your Android phone.
 3. If Android prompts you, allow installation from your browser or file manager for this setup.
-4. Launch **DocuLite** and pick the reader or document tool you need.
+4. Launch **DokuNox** and pick the reader or document tool you need.
 
 ---
 
 ## Release Notes (`v1.0.0`)
 
-* Initial public release of **DocuLite** (`v1.0.0`).
+* Initial public release of **DokuNox** (`v1.0.0`).
 * Includes EPUB & PDF reader, offline OCR/scanner, PDF Toolkit with PDF Doctor, and local Conversion Hub.
 
 ---
@@ -48,4 +48,4 @@
 ## Developer & Repository Notes
 
 * **Developer / Studio:** Endlume Studio
-* **Release Assets:** This repository hosts release builds and documentation for **DocuLite**.
+* **Release Assets:** This repository hosts release builds and documentation for **DokuNox**.
